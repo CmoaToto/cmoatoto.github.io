@@ -217,11 +217,15 @@
 
 .now-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 1.1rem;
 
+    @include media-query($on-laptop) { grid-template-columns: repeat(2, 1fr); }
     @include media-query($on-palm) { grid-template-columns: 1fr; }
 }
+
+.now-card { display: flex; flex-direction: column; }
+.now-card .soon { margin-top: auto; padding-top: 0.8rem; }
 
 .now-card {
     position: relative;
@@ -349,6 +353,12 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
+}
+
+.work-link {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: -0.4rem 0 1rem;
 }
 
 // -----------------------------------------------------------------------------
@@ -509,6 +519,76 @@
 // -----------------------------------------------------------------------------
 
 .list-rows { display: flex; flex-direction: column; gap: 0.4rem; }
+
+.series-card {
+    position: relative;
+    margin-bottom: 1.2rem;
+    padding: 1.6rem 1.7rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+
+    &::before {
+        content: "";
+        position: absolute;
+        left: 0; top: 0; bottom: 0;
+        width: 3px;
+        background: linear-gradient(var(--brand), var(--brand-2));
+    }
+
+    h3 { margin: 0.3rem 0 0.5rem; font-size: 1.25rem; }
+    > p { margin: 0 0 1.1rem; color: var(--text-soft); max-width: 62ch; }
+}
+
+.series-kicker {
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brand);
+}
+
+.series-parts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 1.4rem;
+    padding: 0;
+    list-style: none;
+
+    a {
+        display: inline-block;
+        padding: 0.45em 1em;
+        font-size: 0.88rem;
+        font-weight: 600;
+        border: 1px solid var(--border-strong);
+        border-radius: 999px;
+        background: var(--surface-2);
+        transition: border-color 0.2s ease;
+
+        &:hover { border-color: var(--brand); }
+    }
+}
+
+.endorsement {
+    margin: 0 0 1rem;
+    padding: 1rem 1.2rem;
+    border-radius: 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+
+    blockquote {
+        margin: 0 0 0.6rem;
+        padding: 0.1em 0 0.1em 1em;
+        color: var(--text);
+    }
+
+    figcaption { font-size: 0.85rem; color: var(--muted); }
+    strong { color: var(--text-soft); }
+}
+
+.series-announce { font-size: 0.85rem; font-weight: 600; }
 
 .list-row {
     display: flex;
